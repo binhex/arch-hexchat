@@ -54,6 +54,14 @@ if [[ -n "${pacman_packages}" ]]; then
 	pacman -S --needed $pacman_packages --noconfirm
 fi
 
+# gtk-doc data files
+####################
+
+# gtk2 is no longer in the arch repos so the aur build of hexchat compiles it from source, and gtk2 needs the
+# gtk-doc data files at build time (gtkdocize), so stop the base image stripping them and reinstall to extract
+sed -i '/^NoExtract *= *usr\/share\/gtk-doc\*$/d' '/etc/pacman.conf'
+pacman -S --noconfirm gtk-doc
+
 # aur packages
 ####
 
